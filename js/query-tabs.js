@@ -197,3 +197,42 @@ function formatQuery(){
  refresh();
  setMsg(tab,useSel?'Trecho selecionado formatado.':'SQL formatado.','muted');
 }
+
+
+// Histórico de desfazer/refazer separado por janela SQL/DDL.
+const EDIT_HISTORY = new Map();
+function editHistory(tab){
+ if(!tab)return null;
+ let h=EDIT_HISTORY.get(tab.id);
+ if(!h){h={undo:[],redo:[],value:tab.sql||'',start:0,end:0};EDIT_HISTORY.set(tab.id,h)}
+ return h;
+}
+query.addEventListener('input',()=>{
+ const h=editHistory(QT&&QT.active);if(!h)return;
+ const value=query.value;
+ if(value!==h.value){
+  h.undo.push({value:h.value,start:h.start,end:h.end});
+  if(h.undo.length>300)h.undo.shift();
+  h.redo.length=0;
+  h.value=value;h.start=query.selectionStart;h.end=query.selectionEnd;
+ }
+});
+query.addEventListener('keydown',e=>{
+ const mod=e.ctrlKey||e.metaKey;
+ if(!mod||e.altKey||e.key.toLowerCase()!=='z'||!QT||!QT.active)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const h=editHistory(QT.active);
+ if(e.shiftKey){
+  const next=h.redo.pop();if(!next)return;
+  h.undo.push({value:h.value,start:h.start,end:h.end});
+  h.value=next.value;h.start=next.start;h.end=next.end;
+ }else{
+  const prev=h.undo.pop();if(!prev)return;
+  h.redo.push({value:h.value,start:h.start,end:h.end});
+  h.value=prev.value;h.start=prev.start;h.end=prev.end;
+ }
+ query.value=h.value;
+ query.setSelectionRange(Math.min(h.start,h.value.length),Math.min(h.end,h.value.length));
+ query.dispatchEvent(new Event('input',{bubbles:true}));
+ refresh();persist();
+});
