@@ -94,9 +94,32 @@ button.sec:disabled:hover{background:var(--bd)}
 .ract{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .ract label.sm{font-size:12px;color:var(--muted);display:flex;gap:5px;align-items:center}
 .rst{font-size:12px;color:var(--ok)}.rst.error{color:var(--err)}
-.tw{overflow:auto;max-height:440px;border:1px solid var(--bd);border-radius:8px}
-td.n,th.n{text-align:right}
-td{max-width:420px;overflow:hidden;text-overflow:ellipsis}
+.tw{
+ overflow-x:auto;
+ overflow-y:auto;
+ max-width:100%;
+ max-height:440px;
+ border:1px solid var(--bd);
+ border-radius:8px;
+ overscroll-behavior-x:contain;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+}
+.tw table{
+ width:max-content;
+ min-width:100%;
+ table-layout:auto;
+}
+.tw th,.tw td{
+ white-space:nowrap;
+ max-width:none;
+ overflow:visible;
+ text-overflow:clip;
+}
+.tw td.n,.tw th.n{text-align:right}
+.tw::-webkit-scrollbar{height:12px;width:10px}
+.tw::-webkit-scrollbar-thumb{background:var(--bd3);border-radius:8px}
+.tw::-webkit-scrollbar-track{background:var(--deep)}
 th.sortable{cursor:pointer;user-select:none}th.sortable:hover{background:var(--thh)}
 .chartbox{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;margin:8px 0}
 .cc{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:12px;margin-bottom:8px}
@@ -506,3 +529,8 @@ button:focus-visible,.wb-btn:focus-visible{outline:2px solid var(--acc);outline-
 #sbst{max-width:28vw;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:700px){#sbst,#sb .sbright{display:none}#sb{gap:10px;padding:0 8px}}
 @media(pointer:coarse){#chips button.chip{min-height:34px}#qtools button{min-height:38px}}
+
+
+/* Rolagem independente para tabelas de resultados e visualização de dados */
+#results .rset,.pane,#dataview{min-width:0;max-width:100%}
+#results .tw{width:100%;box-sizing:border-box}
