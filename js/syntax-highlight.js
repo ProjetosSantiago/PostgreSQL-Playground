@@ -41,5 +41,5 @@ query.addEventListener('keydown',e=>{
  if(e.key==='Tab'){e.preventDefault();const s=query.selectionStart,en=query.selectionEnd;
   query.value=query.value.slice(0,s)+'    '+query.value.slice(en);query.selectionStart=query.selectionEnd=s+4;refresh()}
  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runQuery()}
- if(e.code==='KeyF'&&e.shiftKey&&(((e.ctrlKey||e.metaKey)&&!e.altKey)||(e.altKey&&!e.ctrlKey&&!e.metaKey))){e.preventDefault();formatQuery()}
+ if(e.code==='KeyF'&&e.shiftKey&&(e.ctrlKey||e.metaKey)&&!e.altKey){e.preventDefault();formatQuery()}
 });

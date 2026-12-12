@@ -257,8 +257,7 @@ fb.addEventListener('keydown',e=>{
 ta.addEventListener('keydown',e=>{if(e.key==='F3'&&!fb.hidden){e.preventDefault();findGo(e.shiftKey?-1:1)}});
 document.addEventListener('keydown',e=>{
  if(!QT||!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
- if(e.code==='KeyL'){e.preventDefault();formatQuery()}
- else if(e.code==='KeyF'){e.preventDefault();openFind()}
+ if(e.code==='KeyF'){e.preventDefault();openFind()}
 });
 
 const PJK='pgplayground.projects.v1',pdlg=$('pjdlg'),pjm=(t,c)=>{const m=$('pjmsg');m.textContent=t||'';m.className=c||''};
@@ -370,11 +369,8 @@ $('pjimp').onclick=async()=>{try{const r=await cwDecode($('pjcode').value);const
  add('Arquivo',[['Projetos, ZIP e código CW1…','',openProjects]]);
  add('Editar',[['Buscar e substituir','Alt+F',openFind]]);
  add('SQL Editor',[['Executar todas as abas','',runAll]]);
- const fmtB=document.querySelector('#menubar [data-quick=format] small');if(fmtB)fmtB.textContent='Alt+L';
  const g=[...document.querySelectorAll('#kbd .list .g')].find(x=>x.textContent.trim()==='Tela');
- if(g)g.insertAdjacentHTML('beforebegin','<div class="g">Busca, formato e snippets</div>'+
-  '<div><kbd>Alt</kbd><kbd>L</kbd></div><div>Formatar SQL (palavras-chave em maiúsculas e quebras de linha)</div>'+
-  '<div><kbd>Alt</kbd><kbd>F</kbd></div><div>Buscar e substituir (aba atual ou todas)</div>'+
+ if(g)g.insertAdjacentHTML('beforebegin','<div class="g">Snippets</div>'+
   '<div><kbd>Tab</kbd></div><div>Após inserir um chip: avançar para o próximo campo (Shift+Tab volta)</div>');}
 
 renderChips(true);

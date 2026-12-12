@@ -534,3 +534,6 @@ button:focus-visible,.wb-btn:focus-visible{outline:2px solid var(--acc);outline-
 /* Rolagem independente para tabelas de resultados e visualização de dados */
 #results .rset,.pane,#dataview{min-width:0;max-width:100%}
 #results .tw{width:100%;box-sizing:border-box}
+
+#menubar .drop button{display:flex;align-items:center;gap:8px}
+#menubar .drop button small{margin-left:auto;padding-left:18px;color:var(--muted);font-size:11px;white-space:nowrap}
